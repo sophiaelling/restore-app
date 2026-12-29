@@ -51,20 +51,9 @@ No install, server, or network connection is required.
 
 ---
 
-## What is real vs. simulated
-
-This matters for anyone evaluating the project:
-
-- **All session entries are typed in by the patient.** There is no posture detection, computer vision, or device connection.
-- **Demo data is invented** and is clearly separated from real data.
-- **The app is a self-report and adherence tool**, not a diagnostic or therapeutic device.
-- Clinical thresholds and rules below are working assumptions and should be confirmed with a physiotherapist before real use.
-
----
-
 ## Clinical rules and assumptions
 
-These are the defaults currently implemented. Confirm with a physiotherapist before relying on them.
+These are the defaults currently implemented. Confirm with your physiotherapist for personalized settings.
 
 - Weeks start on Monday. Default weekly goal: 3 sessions.
 - **Adherence:** sessions over goal in finished weeks, capped weekly, counted from the first logged week.
