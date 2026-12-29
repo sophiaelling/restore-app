@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RESTORE session log</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<nav aria-label="Main">
+  <strong>RESTORE</strong>
+  <a href="#log" aria-current="page">Log</a>
+  <a href="#diary">Diary</a><a href="#stats">Stats</a><a href="#physio">Physio</a><a href="#data">Data</a>
+</nav>
+<main>
+<p id="banner" hidden>Demo data, not a real patient. <button type="button" id="fresh">Start fresh</button></p>
+<section id="log">
+  <h1 id="title">Log a session</h1>
+  <p class="muted">Everything here is self-reported and stays on this device.</p>
+  <form id="form">
+    <label>Date and time <input type="datetime-local" id="when" required></label>
+    <label>Exercise <select id="exercise" required></select></label>
+    <details>
+      <summary>Edit exercise list</summary>
+      <label>Name <input id="exName" maxlength="60"></label>
+      <button type="button" id="exAdd">Add as new</button>
+      <button type="button" id="exRename">Rename selected</button>
+      <button type="button" id="exRemove">Remove selected</button>
+    </details>
+    <label>Minutes <input type="number" id="duration" min="1" max="180" inputmode="numeric" required></label>
+    <fieldset>
+      <legend>Where did you feel cues?</legend>
+      <p class="muted">Tap all that apply. Leave empty if none. Left and right mean your own.</p>
+      <div id="diagram"></div>
+    </fieldset>
+    <fieldset><legend>Difficulty (1 easy, 5 very hard)</legend><div id="difficulty" class="scale"></div></fieldset>
+    <fieldset><legend>Discomfort (0 none, 10 worst)</legend><div id="discomfort" class="scale"></div></fieldset>
+    <label>Note (optional) <textarea id="note" rows="2" maxlength="500"></textarea></label>
+    <button class="primary" id="save">Save session</button>
+    <button type="button" id="cancel" hidden>Cancel editing</button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+<section id="diary" hidden>
+  <h1>Diary</h1>
+  <div class="range">
+    <label>From <input type="date" id="from"></label>
+    <label>To <input type="date" id="to"></label>
+  </div>
+  <button type="button" id="allDates">Show all dates</button>
+  <p id="count" role="status"></p>
+  <ul id="list"></ul>
+</section>
+<section id="stats" hidden><h1>Your progress</h1><div id="game"></div>
+  <label>Weekly goal (sessions) <input type="number" id="goal" min="1" max="14"></label>
+  <p id="goalStatus" role="status"></p><div id="statsBody"></div></section>
+<section id="physio" hidden><h1>Physio summary</h1>
+  <p class="muted">Read-only and self-reported. Opening a file here saves nothing.</p>
+  <label class="noprint">Open a patient’s JSON or CSV file <input type="file" id="physioFile" accept=".json,.csv"></label>
+  <button type="button" id="print">Print or save as PDF</button>
+  <p id="source" role="status"></p><div id="physioBody"></div></section>
+<section id="data" hidden><h1>Your data</h1>
+  <p class="muted">Stored only in this browser.</p>
+  <button type="button" id="expJson">Export all (JSON)</button>
+  <button type="button" id="expCsv">Export sessions (CSV)</button>
+  <label>Import a JSON backup (replaces your real data) <input type="file" id="impFile" accept=".json"></label>
+  <button type="button" id="impGo" hidden>Confirm: replace my data</button>
+  <p><button type="button" id="demo"></button> <button type="button" id="resetDemo">Reset demo data</button></p>
+  <button type="button" id="wipe">Delete all data</button>
+  <p id="dataStatus" role="status"></p></section>
+</main>
+<script src="js/calc.js"></script>
+<script src="js/store.js"></script>
+<script src="js/back-diagram.js"></script>
+<script src="js/log.js"></script>
+<script src="js/diary.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
