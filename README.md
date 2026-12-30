@@ -20,9 +20,9 @@ Home Schroth exercises only work if you actually do them and do them correctly. 
 - JSON export and import, plus a delete-all button. No accounts, no analytics, no network requests.
 
 ## Screenshots
-![Dashboard](screenshots/dashboard.png)
-![Session log](screenshots/session-log.png)
-![Heatmap](screenshots/heatmap.png)
+<img src="screenshots/dashboard.png" alt="Dashboard" width="500">
+<img src="screenshots/session-log.png" alt="Session log" width="500">
+<img src="screenshots/heatmap.png" alt="Heatmap" width="500">
 
 ## Tech
 
