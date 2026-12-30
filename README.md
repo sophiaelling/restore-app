@@ -1,4 +1,4 @@
-# RESTORE COMPANION
+# RESTORE COMPANION APP
 
 A web app that goes with RESTORE, a wearable exoskeleton I built for scoliosis rehabilitation that will be presented at the International Exhibition of Inventions in Geneva. The device handles posture detection, back-region mapping, and provides tactile cues to patients during Schroth therapy. This companion app supports patients by handling everything between sessions: logging, adherence, and a summary a physiotherapist can review.
 
@@ -77,4 +77,4 @@ Special thanks to [Bro Code's Java playlist](https://www.youtube.com/playlist?li
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+RESTORE's Companion App is licensed under the MIT License. See [LICENSE](LICENSE).
