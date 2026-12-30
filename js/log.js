@@ -56,18 +56,24 @@
   $('when').value = localNow();
   if (!Store.writable()) say('Saved data could not be read, so saving is off to protect it.');
 
-  var editing = null;
+  var editing = null, pending = null;
   function reset() {
     var prev = data.sessions[data.sessions.length - 1];
-    editing = null;
+    editing = null; pending = null;
     $('form').reset(); diagram.set([]); exercises(prev && prev.exerciseId);
     $('duration').value = prev ? prev.durationMin : 20; $('when').value = localNow();
-    $('title').textContent = 'Log a session'; $('save').textContent = 'Save session';
+    $('title').textContent = 'How did it go?'; $('save').textContent = 'Save session';
     $('cancel').hidden = true; say('');
   }
   window.LogForm = {
     reset: reset,
-    isEditing: function () { return !!editing; },
+    isEditing: function () { return !!(editing || pending); },
+    draft: function (extra) {
+      reset(); pending = extra;
+      diagram.set(extra.events.map(function (e) { return e.region; }));
+      $('duration').value = extra.durationMin;
+      $('title').textContent = 'Finish simulated session'; $('cancel').hidden = false;
+    },
     edit: function (s) {
       reset(); editing = s;
       var x = data.exercises.find(function (e) { return e.id === s.exerciseId; });
@@ -101,6 +107,9 @@
       createdAt: now,
       updatedAt: now
     };
+    var extra = pending || (editing && editing.events && { events: editing.events, meanRecovery: editing.meanRecovery });
+    if (extra) { entry.events = extra.events; entry.meanRecovery = extra.meanRecovery; }
+    if (pending) entry.entryMethod = 'simulated';
     var before = data.sessions.slice();
     if (editing) {
       entry.id = editing.id;

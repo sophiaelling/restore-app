@@ -14,7 +14,7 @@ window.Calc = (function () {
     var weeks = [], w = days.length && monday(days[0]) < now ? monday(days[0]) : now, prev = null;
     for (; w <= now; w = shift(w, 7)) {
       var list = data.sessions.filter(function (s) { return monday(s.startedAt.slice(0, 10)) === w; });
-      var k = { week: w, count: list.length, goal: goalFor(data, w), difficulty: avg(list, 'difficulty'), discomfort: avg(list, 'discomfort'), flags: [] };
+      var k = { week: w, count: list.length, goal: goalFor(data, w), difficulty: avg(list, 'difficulty'), recovery: avg(list.filter(function (s) { return s.events && s.events.length; }), 'meanRecovery'), discomfort: avg(list, 'discomfort'), flags: [] };
       if (w < now && k.count < k.goal) k.flags.push('missed goal (' + k.count + ' of ' + k.goal + ')');
       if (prev !== null && k.discomfort !== null && k.discomfort - prev >= 1.5) k.flags.push('rising discomfort');
       if (list.some(function (s) { return s.discomfort >= 7; })) k.flags.push('discomfort 7 or higher');

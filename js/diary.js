@@ -26,6 +26,7 @@
       add(li, 'p', 'Difficulty ' + s.difficulty + ' of 5, discomfort ' + s.discomfort + ' of 10');
       add(li, 'p', s.cuedRegions.length ? 'Cued regions: ' + s.cuedRegions.map(function (r) { return r.slice(1); }).join(', ') : 'No cues reported');
       if (s.note) add(li, 'p', s.note);
+      if (s.events) Live.replay(li, s);
       add(li, 'button', 'Edit').onclick = function () { LogForm.edit(s); location.hash = 'log'; };
       var del = add(li, 'button', 'Delete'), armed = false;
       del.onclick = function () {

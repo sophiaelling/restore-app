@@ -38,6 +38,8 @@
     chart(root, 'Sessions per week (dashed line is the goal)', s.weeks, 'count', top, true);
     chart(root, 'Average difficulty (1–5)', s.weeks, 'difficulty', 5);
     chart(root, 'Average discomfort (0–10)', s.weeks, 'discomfort', 10);
+    var rec = s.weeks.filter(function (k) { return k.recovery !== null; });
+    if (rec.length) chart(root, 'Simulated recovery time (seconds)', rec, 'recovery', Math.max.apply(null, rec.map(function (k) { return k.recovery; })) || 1);
     el(root, 'h2', 'Sessions with cues, by region');
     var map = el(root, 'div');
     BodyDiagram(map);
@@ -54,8 +56,8 @@
   }
   function stats() {
     var s = report($('statsBody'), data), g = $('game');
-    var mood = s.ratio >= 0.8 ? ['Thriving', 'M20 38q12 12 24 0'] : s.ratio >= 0.4 ? ['Doing okay', 'M22 40h20'] : ['Resting, waiting for you', 'M24 41q8 5 16 0'];
-    g.innerHTML = '<svg class="buddy" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M22 24v3M42 24v3' + mood[1] + '"/></svg>';
+    var mood = s.ratio >= 0.8 ? ['Thriving', 'M32 34C22 34 14 26 14 16c12 0 18 8 18 18c0-12 8-22 20-22c0 14-8 22-20 22'] : s.ratio >= 0.4 ? ['Doing okay', 'M32 36C22 40 14 36 10 28c10-4 18 0 22 8c4-8 12-12 22-8c-4 8-12 12-22 8'] : ['Resting, waiting for you', 'M32 40C22 36 16 40 14 50c10 2 16-2 18-10c2 8 8 12 18 10c-2-10-8-14-18-10'];
+    g.innerHTML = '<svg class="buddy" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 60V34M18 60h28' + mood[1] + '"/></svg>';
     el(g, 'p', mood[0] + '. ' + s.xp + ' XP.');
     el(g, 'p', 'Badges: ' + ([1, 4, 8].filter(function (w) { return s.longest >= w; }).map(function (w) { return w + '-week streak'; }).join(', ') || 'your first comes after one full week at goal.'));
     var week = s.weeks[s.weeks.length - 1];
@@ -77,7 +79,7 @@
   function rows(d) {
     return d.sessions.slice().sort(function (a, b) { return b.startedAt.localeCompare(a.startedAt); }).map(function (s) {
       var x = d.exercises.find(function (e) { return e.id === s.exerciseId; });
-      return [s.startedAt.slice(0, 16), x ? x.label : 'Unknown', s.durationMin, s.cuedRegions.join(' '), s.difficulty, s.discomfort, s.note];
+      return [s.startedAt.slice(0, 16), x ? x.label : 'Unknown', s.durationMin, s.cuedRegions.join(' '), s.difficulty, s.discomfort, (s.entryMethod === 'simulated' ? '[SIMULATED] ' : '') + s.note];
     });
   }
   function check(d) {
@@ -88,7 +90,10 @@
       d.sessions.every(function (s) {
         return s && /^20\d\d-\d\d-\d\dT\d\d:\d\d/.test(s.startedAt) && !isNaN(Date.parse(s.startedAt)) && int(s.durationMin, 1, 180) &&
           int(s.difficulty, 1, 5) && int(s.discomfort, 0, 10) && typeof s.note === 'string' &&
-          Array.isArray(s.cuedRegions) && s.cuedRegions.every(function (r) { return /^R[1-8]$/.test(r); });
+          Array.isArray(s.cuedRegions) && s.cuedRegions.every(function (r) { return /^R[1-8]$/.test(r); }) &&
+          (s.events === undefined || Number.isFinite(s.meanRecovery) && Array.isArray(s.events) && s.events.every(function (e) {
+            return e && /^R[1-8]$/.test(e.region) && Number.isFinite(e.t) && e.t >= 0 && Number.isFinite(e.secs) && e.secs >= 0;
+          }));
       });
     if (!ok) throw new Error('not a RESTORE file');
     return d;
@@ -133,8 +138,9 @@
   }
   function route() {
     var page = location.hash.slice(1);
-    if (['diary', 'stats', 'physio', 'data'].indexOf(page) < 0) page = 'log';
+    if (['live', 'diary', 'stats', 'physio', 'data'].indexOf(page) < 0) page = 'log';
     if (page !== 'log' && LogForm.isEditing()) LogForm.reset();
+    if (page !== 'live') Live.stop();
     document.querySelectorAll('main section').forEach(function (x) { x.hidden = x.id !== page; });
     document.querySelectorAll('nav a').forEach(function (a) {
       if (a.hash === '#' + page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
