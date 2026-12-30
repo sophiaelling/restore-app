@@ -20,11 +20,9 @@ Home Schroth exercises only work if you actually do them and do them correctly. 
 - JSON export and import, plus a delete-all button. No accounts, no analytics, no network requests.
 
 ## Screenshots
-
-| | |
-| --- | --- |
-| ![Dashboard](screenshots/dashboard.png) | ![Session log](screenshots/session-log.png) |
-| ![Physio summary](screenshots/physio-summary.png) | ![Heatmap](screenshots/heatmap.png) |
+[Dashboard](screenshots/dashboard.png)
+[Session log](screenshots/session-log.png)
+[Heatmap](screenshots/heatmap.png)
 
 ## Tech
 
